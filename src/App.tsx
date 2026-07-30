@@ -366,7 +366,7 @@ function App() {
           </div>
           <div className="projects-note">
             <p>More project case studies and repository links can be added as they are published.</p>
-            <a href="mailto:tcflicxer@gmail.com?subject=Portfolio%20project%20links">
+            <a href="mailto:osagiededdennis@gmail.com?subject=Portfolio%20project%20links">
               <Github size={18} /> Request project links <ArrowRight size={14} />
             </a>
           </div>
@@ -431,11 +431,18 @@ function App() {
             </p>
           </div>
           <div className="contact-actions">
-            <a className="contact-primary" href="mailto:tcflicxer@gmail.com">
+            <a
+              className="contact-primary"
+              href="mailto:Osagiededdennis@gmail.com"
+            >
               <Mail size={20} /> Osagiededdennis@gmail.com
             </a>
             <a href="tel:+12817103618"><Phone size={18} /> (281) 710-3618</a>
-            <a href="https://www.linkedin.com/in/dennis-osagiede-a4b028221/" target="_blank" rel="noopener noreferrer">
+            <a
+              href="https://www.linkedin.com/in/dennis-osagiede-a4b028221/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <Linkedin size={18} /> Connect professionally <ArrowRight size={13} />
             </a>
           </div>
