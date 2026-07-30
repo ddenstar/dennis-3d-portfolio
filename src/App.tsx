@@ -432,10 +432,10 @@ function App() {
           </div>
           <div className="contact-actions">
             <a className="contact-primary" href="mailto:tcflicxer@gmail.com">
-              <Mail size={20} /> tcflicxer@gmail.com
+              <Mail size={20} /> Osagiededdennis@gmail.com
             </a>
             <a href="tel:+12817103618"><Phone size={18} /> (281) 710-3618</a>
-            <a href="mailto:tcflicxer@gmail.com?subject=Let%27s%20connect%20on%20LinkedIn">
+            <a href="https://www.linkedin.com/in/dennis-osagiede-a4b028221/" target="_blank" rel="noopener noreferrer">
               <Linkedin size={18} /> Connect professionally <ArrowRight size={13} />
             </a>
           </div>
