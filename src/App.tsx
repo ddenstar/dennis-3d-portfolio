@@ -221,7 +221,7 @@ function App() {
               <span>alive.</span>
             </h1>
             <p className="hero-description">
-              I&apos;m Dennis, a Houston-based developer creating responsive front ends,
+              I&apos;m Dennis, a Orlando-based developer creating responsive front ends,
               dependable back ends, and interactive web experiences from idea to deployment.
             </p>
             <div className="hero-actions">
@@ -242,8 +242,8 @@ function App() {
                 <span>Stack capability</span>
               </div>
               <div>
-                <strong>Houston</strong>
-                <span>Based in Texas</span>
+                <strong>Orlando</strong>
+                <span>Based in Florida</span>
               </div>
             </div>
           </div>
@@ -311,7 +311,7 @@ function App() {
               <div className="location-card">
                 <MapPin size={23} />
                 <span>Based in</span>
-                <strong>Houston, Texas</strong>
+                <strong>Orlando, Florida</strong>
                 <p>Open to remote collaboration and internship opportunities.</p>
               </div>
             </div>
