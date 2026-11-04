@@ -507,6 +507,11 @@ canvas {
   animation: float-card 5s ease-in-out infinite;
 }
 
+.scene-status-floral {
+  top: 170px;
+  right: 5px;
+  animation: float-card 5s ease-in-out -1.25s infinite;
+}
 .scene-status-bottom {
   left: 0;
   bottom: 94px;
@@ -1321,6 +1326,11 @@ footer {
     right: 0;
   }
 
+  .scene-status-floral {
+    top: 150px;
+    right: 0;
+  }
+
   .scene-status-bottom {
     left: 0;
     bottom: 75px;
@@ -1443,3 +1453,23 @@ footer {
     display: none;
   }
 }
+
+/* GitHub project collection */
+.project-intro { max-width: 700px; color: #b6b5c9; line-height: 1.8; margin: -12px 0 28px; }
+.project-toolbar { display: grid; gap: 20px; margin-bottom: 24px; }
+.project-search { display: grid; gap: 9px; color: #d8d6e8; font-size: 13px; max-width: 560px; }
+.project-search input { width: 100%; border: 1px solid #444055; background: #13121e; color: #fff; border-radius: 12px; padding: 15px 18px; font: inherit; font-size: 15px; }
+.project-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.project-filters button, .project-empty button { border: 1px solid #444055; padding: 10px 16px; border-radius: 999px; background: #171523; color: #cfccdf; cursor: pointer; font: inherit; font-size: 13px; }
+.project-filters button[aria-pressed="true"] { background: #c0a5ff; color: #1a112b; border-color: #c0a5ff; }
+.project-count { color: #aaa6bd; font-size: 13px; margin: 0 0 20px; }
+.project-category { color: #c0a5ff; font-size: 11px; letter-spacing: .09em; text-transform: uppercase; margin-bottom: 12px; }
+.project-link { display: inline-flex; align-items: center; gap: 9px; color: #e0d1ff; margin-top: 25px; font-size: 14px; padding: 8px 0; }
+.project-link:hover { color: white; text-decoration: underline; }
+.project-card-inner { height: 100%; }
+.project-card { min-width: 0; }
+.project-copy { overflow-wrap: anywhere; }
+.project-empty { border: 1px solid #444055; border-radius: 18px; padding: 32px; color: #cfccdf; }
+.project-empty p { margin: 12px 0 20px; }
+.project-search input:focus-visible, .project-filters button:focus-visible, .project-link:focus-visible, .project-empty button:focus-visible { outline: 3px solid #c0a5ff; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .project-card-inner { transform: none !important; } }

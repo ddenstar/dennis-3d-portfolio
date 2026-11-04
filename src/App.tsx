@@ -21,6 +21,7 @@ import {
   X,
 } from "lucide-react";
 import { CSSProperties, MouseEvent, useEffect, useState } from "react";
+import { projects } from "./projects";
 import HeroScene from "./components/HeroScene";
 
 const navigation = [
@@ -34,7 +35,7 @@ const skillGroups = [
   {
     icon: Braces,
     title: "Languages",
-    skills: ["JavaScript", "Python", "Java", "SQL", "HTML5", "CSS3"],
+    skills: ["JavaScript", "Python", "Java", "C++", "SQL", "HTML5", "CSS3"],
   },
   {
     icon: Layers3,
@@ -53,32 +54,6 @@ const skillGroups = [
   },
 ];
 
-const projects = [
-  {
-    index: "01",
-    title: "Full-stack commerce experience",
-    description:
-      "A responsive shopping experience structured around reusable React interfaces, secure authentication, product data, and a REST API architecture.",
-    tags: ["React", "Node.js", "Express", "Database"],
-    symbol: "EC",
-  },
-  {
-    index: "02",
-    title: "AI evaluation interface concept",
-    description:
-      "A portfolio concept for reviewing model output, recording structured feedback, identifying patterns, and maintaining high-quality evaluation standards.",
-    tags: ["AI Evaluation", "Data", "UX", "JavaScript"],
-    symbol: "AI",
-  },
-  {
-    index: "03",
-    title: "Interactive developer portfolio",
-    description:
-      "This 3D portfolio: a responsive React and Three.js experience designed to present skills, education, and project capabilities in a memorable way.",
-    tags: ["Three.js", "React", "TypeScript", "Vite"],
-    symbol: "3D",
-  },
-];
 
 function ProjectCard({ project }: { project: (typeof projects)[number] }) {
   const [style, setStyle] = useState<CSSProperties>({});
@@ -114,6 +89,7 @@ function ProjectCard({ project }: { project: (typeof projects)[number] }) {
           <span className="project-number">{project.index}</span>
         </div>
         <div className="project-copy">
+          <div className="project-category">{project.featured ? "Featured / " : ""}{project.category}</div>
           <div className="project-title-row">
             <h3>{project.title}</h3>
             <ArrowDownRight size={24} />
@@ -124,6 +100,7 @@ function ProjectCard({ project }: { project: (typeof projects)[number] }) {
               <span key={tag}>{tag}</span>
             ))}
           </div>
+          {project.websiteUrl ? <a className="project-link" href={project.websiteUrl} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title} website`}><ExternalLink size={17} /> View website <ArrowRight size={15} /></a> : <a className="project-link" href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title} on GitHub`}><Github size={17} /> View on GitHub <ArrowRight size={15} /></a>}
         </div>
       </div>
     </article>
@@ -131,6 +108,13 @@ function ProjectCard({ project }: { project: (typeof projects)[number] }) {
 }
 
 function App() {
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState("All projects");
+  const categories = ["All projects", "Full stack", "Web experiences", "Games & experiments", "Repository setup"];
+  const visibleProjects = projects.filter((project) =>
+    (category === "All projects" || project.category === category) &&
+    [project.title, project.repo, project.description, ...project.tags].join(" ").toLowerCase().includes(query.trim().toLowerCase())
+  );
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -217,25 +201,25 @@ function App() {
             </div>
             <p className="hero-kicker">Full-Stack Developer · Computer Science Student</p>
             <h1>
-              I build digital products that feel
+              Building digital products that feel
               <span>alive.</span>
             </h1>
             <p className="hero-description">
-              I&apos;m Dennis, a Orlando-based developer creating responsive front ends,
+              I&apos;m Dennis, an Orlando-based developer creating responsive front ends,
               dependable back ends, and interactive web experiences from idea to deployment.
             </p>
             <div className="hero-actions">
               <a className="primary-button" href="#projects">
                 Explore my work <ArrowRight size={18} />
               </a>
-              <a className="secondary-button" href="/Dennis-Osagiede-Resume.pdf" download>
+              <a className="secondary-button" href="./Dennis-Osagiede-Resume.pdf" download>
                 <Download size={18} /> Download résumé
               </a>
             </div>
             <div className="hero-stats" aria-label="Career highlights">
               <div>
-                <strong>2–3</strong>
-                <span>Years building</span>
+                <strong>{projects.length}</strong>
+                <span>Selected repositories</span>
               </div>
               <div>
                 <strong>Full</strong>
@@ -252,7 +236,12 @@ function App() {
             <div className="scene-status scene-status-top">
               <TerminalSquare size={17} />
               <span>Currently building</span>
-              <strong>Next big idea</strong>
+              <strong>AI Animation Studio</strong>
+            </div>
+            <div className="scene-status scene-status-floral">
+              <TerminalSquare size={17} />
+              <span>Currently building</span>
+              <strong>Floral Haven</strong>
             </div>
             <div className="scene-status scene-status-bottom">
               <Code2 size={17} />
@@ -355,19 +344,26 @@ function App() {
           <div className="section-heading projects-heading">
             <div>
               <span className="section-number">03</span>
-              <p>Selected capabilities</p>
+              <p>My GitHub projects</p>
             </div>
-            <h2>Projects built across the full development stack.</h2>
+            <h2>Real projects. Experiments. Everything I’m building.</h2>
           </div>
+          <p className="project-intro">From full-stack storefronts to small interactive experiments. Explore my public work, open the source, and follow the journey.</p>
+          <div className="project-toolbar">
+            <label className="project-search">Search projects<input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Try React, games, or a project name…" /></label>
+            <div className="project-filters" aria-label="Filter projects">{categories.map((item) => <button type="button" key={item} aria-pressed={category === item} onClick={() => setCategory(item)}>{item}</button>)}</div>
+          </div>
+          <p className="project-count" role="status">Showing {visibleProjects.length} of {projects.length} repositories</p>
           <div className="projects-grid">
-            {projects.map((project) => (
+            {visibleProjects.map((project) => (
               <ProjectCard key={project.index} project={project} />
             ))}
           </div>
+          {visibleProjects.length === 0 && <div className="project-empty"><h3>No matching projects</h3><p>Try another search or reset the filters.</p><button type="button" onClick={() => { setQuery(""); setCategory("All projects"); }}>Reset filters</button></div>}
           <div className="projects-note">
-            <p>More project case studies and repository links can be added as they are published.</p>
-            <a href="mailto:osagiededdennis@gmail.com?subject=Portfolio%20project%20links">
-              <Github size={18} /> Request project links <ArrowRight size={14} />
+            <p>{projects.length} selected public repositories · Updated November 2026.</p>
+            <a href="https://github.com/ddenstar" target="_blank" rel="noopener noreferrer">
+              <Github size={18} /> Explore my GitHub <ArrowRight size={14} />
             </a>
           </div>
         </div>
@@ -378,7 +374,7 @@ function App() {
           <div className="experience-intro">
             <span className="section-number">04</span>
             <p>Experience & education</p>
-            <h2>A foundation in software engineering and real project delivery.</h2>
+            <h2>A foundation in software engineering, PC building, and real project delivery.</h2>
           </div>
           <div className="timeline">
             <article className="timeline-item">
@@ -396,6 +392,21 @@ function App() {
                   <li><CheckCircle2 size={17} /> Managed projects from requirements through deployment and handoff.</li>
                   <li><CheckCircle2 size={17} /> Maintained client communication and delivered within agreed scope.</li>
                 </ul>
+              </div>
+            </article>
+
+            <article className="timeline-item">
+              <div className="timeline-marker"><Server size={20} /></div>
+              <div className="timeline-content">
+                <div className="timeline-meta">
+                  <span>Over the years</span>
+                  <span>Hardware experience</span>
+                </div>
+                <h3>PC Building &amp; Sales</h3>
+                <p>
+                  Hands-on experience building PCs and selling many systems over the years.
+                  Combining an interest in computer hardware with practical building and sales experience.
+                </p>
               </div>
             </article>
 
