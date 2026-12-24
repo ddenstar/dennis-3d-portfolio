@@ -23,6 +23,28 @@
       }
     </script>
     <title>Dennis Osagiede, full-stack web developer</title>
+    <script>
+      /* Private visitor stats (Umami, no cookies). */
+      (() => {
+        const websiteId = "47f927b8-386e-44e4-9194-19ba9054ba56";
+        /* Open the site once with ?stats=off to stop counting your own device, or ?stats=on to undo it. */
+        const choice = new URLSearchParams(location.search).get("stats");
+        try {
+          if (choice === "off") localStorage.setItem("umami.disabled", "1");
+          if (choice === "on") localStorage.removeItem("umami.disabled");
+        } catch {
+          /* Storage can be blocked. */
+        }
+        if (choice) history.replaceState(null, "", location.pathname + location.hash);
+        if (!websiteId) return;
+        const script = document.createElement("script");
+        script.defer = true;
+        script.src = "https://cloud.umami.is/script.js";
+        script.dataset.websiteId = websiteId;
+        script.dataset.domains = "ddenstar.github.io";
+        document.head.append(script);
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
