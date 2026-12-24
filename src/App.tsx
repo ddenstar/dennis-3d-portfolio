@@ -1,6 +1,4 @@
 import {
-  ArrowDownRight,
-  ArrowRight,
   Braces,
   CheckCircle2,
   Code2,
@@ -14,15 +12,16 @@ import {
   Mail,
   MapPin,
   Menu,
+  Moon,
   Phone,
   Server,
-  Sparkles,
-  TerminalSquare,
+  Sun,
   X,
 } from "lucide-react";
-import { CSSProperties, MouseEvent, useEffect, useState } from "react";
-import { projects } from "./projects";
-import HeroScene from "./components/HeroScene";
+import { CSSProperties, MouseEvent, useEffect, useState, lazy, Suspense } from "react";
+import { projects, type Project } from "./projects";
+
+const StatueBackground = lazy(() => import("./components/StatueBackground"));
 
 const navigation = [
   { label: "About", href: "#about" },
@@ -54,8 +53,19 @@ const skillGroups = [
   },
 ];
 
+function ProjectLink({ project }: { project: Project }) {
+  return project.websiteUrl ? (
+    <a className="project-link" href={project.websiteUrl} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title} website`}>
+      <ExternalLink size={17} /> View website
+    </a>
+  ) : (
+    <a className="project-link" href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title} on GitHub`}>
+      <Github size={17} /> View on GitHub
+    </a>
+  );
+}
 
-function ProjectCard({ project }: { project: (typeof projects)[number] }) {
+function ProjectCard({ project }: { project: Project }) {
   const [style, setStyle] = useState<CSSProperties>({});
 
   const handleMove = (event: MouseEvent<HTMLElement>) => {
@@ -81,26 +91,18 @@ function ProjectCard({ project }: { project: (typeof projects)[number] }) {
       onMouseLeave={() => setStyle({})}
     >
       <div className="project-card-inner">
-        <div className="project-visual" aria-hidden="true">
-          <span className="project-grid" />
-          <span className="project-orbit project-orbit-one" />
-          <span className="project-orbit project-orbit-two" />
-          <strong>{project.symbol}</strong>
-          <span className="project-number">{project.index}</span>
+        <div className="project-visual">
+          <img src={project.image ?? undefined} alt={project.imageAlt} loading="lazy" />
         </div>
         <div className="project-copy">
-          <div className="project-category">{project.featured ? "Featured / " : ""}{project.category}</div>
-          <div className="project-title-row">
-            <h3>{project.title}</h3>
-            <ArrowDownRight size={24} />
-          </div>
+          <h3>{project.title}</h3>
           <p>{project.description}</p>
           <div className="tag-row">
             {project.tags.map((tag) => (
               <span key={tag}>{tag}</span>
             ))}
           </div>
-          {project.websiteUrl ? <a className="project-link" href={project.websiteUrl} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title} website`}><ExternalLink size={17} /> View website <ArrowRight size={15} /></a> : <a className="project-link" href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title} on GitHub`}><Github size={17} /> View on GitHub <ArrowRight size={15} /></a>}
+          <ProjectLink project={project} />
         </div>
       </div>
     </article>
@@ -110,12 +112,18 @@ function ProjectCard({ project }: { project: (typeof projects)[number] }) {
 function App() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All projects");
-  const categories = ["All projects", "Full stack", "Web experiences", "Games & experiments", "Repository setup"];
+  const categories = ["All projects", "Full stack", "Web experiences", "Console apps", "Games & experiments"];
   const visibleProjects = projects.filter((project) =>
     (category === "All projects" || project.category === category) &&
     [project.title, project.repo, project.description, ...project.tags].join(" ").toLowerCase().includes(query.trim().toLowerCase())
   );
+  const featuredProjects = visibleProjects.filter((project) => project.image);
+  const otherProjects = visibleProjects.filter((project) => !project.image);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [theme, setTheme] = useState<"dark" | "light">(() =>
+    document.documentElement.dataset.theme === "light" ? "light" : "dark",
+  );
+  const [mintLight, setMintLight] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -136,6 +144,18 @@ function App() {
   }, []);
 
   useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", theme === "light" ? "#f7f7fb" : "#07070d");
+    try {
+      localStorage.setItem("theme", theme);
+    } catch {
+      // Storage can be blocked. The switch still works for this visit.
+    }
+  }, [theme]);
+
+  useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
@@ -144,6 +164,9 @@ function App() {
 
   return (
     <main id="top">
+      <Suspense fallback={null}>
+        <StatueBackground mint={mintLight} />
+      </Suspense>
       <div className="cursor-glow" aria-hidden="true" />
       <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
         <div className="container nav-inner">
@@ -162,32 +185,42 @@ function App() {
             ))}
           </nav>
 
-          <a className="nav-cta" href="#contact">
-            Let&apos;s connect <ArrowRight size={16} />
-          </a>
-
-          <button
-            className="menu-button"
-            type="button"
-            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen((current) => !current)}
-          >
-            {menuOpen ? <X /> : <Menu />}
-          </button>
+          <div className="nav-actions">
+            <button
+              className="theme-button"
+              type="button"
+              aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+              title={theme === "dark" ? "Light theme" : "Dark theme"}
+              onClick={() => setTheme((current) => (current === "dark" ? "light" : "dark"))}
+            >
+              {theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
+            </button>
+            <a className="nav-cta" href="#contact">
+              Let&apos;s connect
+            </a>
+  
+            <button
+              className="menu-button"
+              type="button"
+              aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen((current) => !current)}
+            >
+              {menuOpen ? <X /> : <Menu />}
+            </button>
+          </div>
         </div>
       </header>
 
       <div className={`mobile-menu ${menuOpen ? "is-open" : ""}`}>
         <nav aria-label="Mobile navigation">
-          {navigation.map((item, index) => (
+          {navigation.map((item) => (
             <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>
-              <span>0{index + 1}</span>
               {item.label}
             </a>
           ))}
           <a className="primary-button" href="#contact" onClick={() => setMenuOpen(false)}>
-            Let&apos;s connect <ArrowRight size={18} />
+            Let&apos;s connect
           </a>
         </nav>
       </div>
@@ -197,93 +230,44 @@ function App() {
         <div className="container hero-layout">
           <div className="hero-copy">
             <div className="availability-pill">
-              <span /> Available for internships & projects
+              <span /> Available for internships and projects
             </div>
-            <p className="hero-kicker">Full-Stack Developer · Computer Science Student</p>
             <h1>
-              Building digital products that feel
-              <span>alive.</span>
+              I build full&#8209;stack <span>web apps.</span>
             </h1>
             <p className="hero-description">
-              I&apos;m Dennis, an Orlando-based developer creating responsive front ends,
-              dependable back ends, and interactive web experiences from idea to deployment.
+              I&apos;m Dennis Osagiede, a computer science student in Orlando. I design, build,
+              and deploy websites and tools with React, Node.js, Python, and SQL.
             </p>
             <div className="hero-actions">
               <a className="primary-button" href="#projects">
-                Explore my work <ArrowRight size={18} />
+                See my projects
               </a>
               <a className="secondary-button" href="./Dennis-Osagiede-Resume.pdf" download>
                 <Download size={18} /> Download résumé
               </a>
             </div>
-            <div className="hero-stats" aria-label="Career highlights">
-              <div>
-                <strong>{projects.length}</strong>
-                <span>Selected repositories</span>
-              </div>
-              <div>
-                <strong>Full</strong>
-                <span>Stack capability</span>
-              </div>
-              <div>
-                <strong>Orlando</strong>
-                <span>Based in Florida</span>
-              </div>
-            </div>
           </div>
 
           <div className="hero-scene-wrap">
-            <div className="scene-status scene-status-top">
-              <TerminalSquare size={17} />
-              <span>Currently building</span>
-              <strong>AI Animation Studio</strong>
-            </div>
-            <div className="scene-status scene-status-floral">
-              <TerminalSquare size={17} />
-              <span>Currently building</span>
-              <strong>Floral Haven</strong>
-            </div>
-            <div className="scene-status scene-status-bottom">
-              <Code2 size={17} />
-              <span>Move your cursor</span>
-              <strong>Click the core</strong>
-            </div>
-            <div className="hero-scene" aria-label="Interactive abstract 3D developer visualization">
-              <HeroScene />
-            </div>
-            <div className="scene-caption">
-              <span>React</span>
-              <span>Three.js</span>
-              <span>TypeScript</span>
-            </div>
+            <button
+              className="statue-color"
+              type="button"
+              aria-label="Change the light color on the 3D portrait"
+              aria-pressed={mintLight}
+              onClick={() => setMintLight((current) => !current)}
+            />
           </div>
-        </div>
-        <a className="scroll-cue" href="#about" aria-label="Scroll to about section">
-          Scroll to explore <ArrowDownRight size={17} />
-        </a>
-      </section>
-
-      <section className="marquee" aria-label="Technical specialties">
-        <div className="marquee-track">
-          {["FRONT END", "BACK END", "UI / UX", "REST APIS", "DATABASES", "PROBLEM SOLVING", "FRONT END", "BACK END", "UI / UX", "REST APIS", "DATABASES", "PROBLEM SOLVING"].map((item, index) => (
-            <span key={`${item}-${index}`}>
-              {item} <Sparkles size={16} />
-            </span>
-          ))}
         </div>
       </section>
 
       <section className="section" id="about">
-        <div className="container about-grid">
-          <div className="section-label">
-            <span>01</span>
-            <p>About me</p>
-          </div>
+        <div className="container">
           <div className="about-main">
-            <p className="large-statement">
+            <h2 className="large-statement">
               Analytical by nature, creative by choice, and always focused on turning
-              <em> complex problems into clear digital experiences.</em>
-            </p>
+              complex problems into clear digital experiences.
+            </h2>
             <div className="about-details">
               <div>
                 <p>
@@ -311,21 +295,14 @@ function App() {
       <section className="section skills-section" id="skills">
         <div className="container">
           <div className="section-heading">
-            <div>
-              <span className="section-number">02</span>
-              <p>Technical toolkit</p>
-            </div>
             <h2>Tools I use to take an idea from concept to deployment.</h2>
           </div>
           <div className="skills-grid">
-            {skillGroups.map((group, groupIndex) => {
+            {skillGroups.map((group) => {
               const Icon = group.icon;
               return (
                 <article className="skill-card" key={group.title}>
-                  <div className="skill-card-top">
-                    <span className="skill-icon"><Icon size={22} /></span>
-                    <span>0{groupIndex + 1}</span>
-                  </div>
+                  <span className="skill-icon"><Icon size={22} /></span>
                   <h3>{group.title}</h3>
                   <div className="skill-list">
                     {group.skills.map((skill) => (
@@ -342,28 +319,38 @@ function App() {
       <section className="section projects-section" id="projects">
         <div className="container">
           <div className="section-heading projects-heading">
-            <div>
-              <span className="section-number">03</span>
-              <p>My GitHub projects</p>
-            </div>
-            <h2>Real projects. Experiments. Everything I’m building.</h2>
+            <h2>Projects</h2>
           </div>
-          <p className="project-intro">From full-stack storefronts to small interactive experiments. Explore my public work, open the source, and follow the journey.</p>
+          <p className="project-intro">Three I’d show you first, then more of my public work.</p>
           <div className="project-toolbar">
             <label className="project-search">Search projects<input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Try React, games, or a project name…" /></label>
             <div className="project-filters" aria-label="Filter projects">{categories.map((item) => <button type="button" key={item} aria-pressed={category === item} onClick={() => setCategory(item)}>{item}</button>)}</div>
           </div>
-          <p className="project-count" role="status">Showing {visibleProjects.length} of {projects.length} repositories</p>
+          <p className="project-count" role="status">Showing {visibleProjects.length} of {projects.length} projects</p>
           <div className="projects-grid">
-            {visibleProjects.map((project) => (
-              <ProjectCard key={project.index} project={project} />
+            {featuredProjects.map((project) => (
+              <ProjectCard key={project.repo} project={project} />
             ))}
           </div>
+          {otherProjects.length > 0 && (
+            <div className="more-projects">
+              <h3>More projects</h3>
+              <ul>
+                {otherProjects.map((project) => (
+                  <li key={project.repo}>
+                    <h4>{project.title}</h4>
+                    <p>{project.description}</p>
+                    <ProjectLink project={project} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           {visibleProjects.length === 0 && <div className="project-empty"><h3>No matching projects</h3><p>Try another search or reset the filters.</p><button type="button" onClick={() => { setQuery(""); setCategory("All projects"); }}>Reset filters</button></div>}
           <div className="projects-note">
-            <p>{projects.length} selected public repositories · Updated November 2026.</p>
+            <p>Updated December 2026</p>
             <a href="https://github.com/ddenstar" target="_blank" rel="noopener noreferrer">
-              <Github size={18} /> Explore my GitHub <ArrowRight size={14} />
+              <Github size={18} /> See all my code on GitHub
             </a>
           </div>
         </div>
@@ -372,9 +359,7 @@ function App() {
       <section className="section experience-section" id="experience">
         <div className="container experience-layout">
           <div className="experience-intro">
-            <span className="section-number">04</span>
-            <p>Experience & education</p>
-            <h2>A foundation in software engineering, PC building, and real project delivery.</h2>
+            <h2>Experience and education</h2>
           </div>
           <div className="timeline">
             <article className="timeline-item">
@@ -434,7 +419,6 @@ function App() {
         <div className="container contact-card">
           <div className="contact-orb" aria-hidden="true" />
           <div className="contact-copy">
-            <span>Have an opportunity or idea?</span>
             <h2>Let&apos;s build something people remember.</h2>
             <p>
               I&apos;m interested in front-end and full-stack internships, freelance projects,
@@ -444,9 +428,9 @@ function App() {
           <div className="contact-actions">
             <a
               className="contact-primary"
-              href="mailto:Osagiededdennis@gmail.com"
+              href="mailto:tcflicxer@gmail.com"
             >
-              <Mail size={20} /> Osagiededdennis@gmail.com
+              <Mail size={20} /> tcflicxer@gmail.com
             </a>
             <a href="tel:+12817103618"><Phone size={18} /> (281) 710-3618</a>
             <a
@@ -454,7 +438,7 @@ function App() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              <Linkedin size={18} /> Connect professionally <ArrowRight size={13} />
+              <Linkedin size={18} /> Connect on LinkedIn
             </a>
           </div>
         </div>
@@ -467,7 +451,7 @@ function App() {
             <span>Dennis <strong>Osagiede</strong></span>
           </a>
           <p>Designed and developed with React, TypeScript, and Three.js.</p>
-          <a href="#top">Back to top ↑</a>
+          <a href="#top">Back to top</a>
         </div>
       </footer>
     </main>

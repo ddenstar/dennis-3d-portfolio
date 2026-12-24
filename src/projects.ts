@@ -1,6 +1,18 @@
-export const projects = [
+export type Project = {
+  repo: string;
+  title: string;
+  description: string;
+  tags: string[];
+  category: string;
+  url: string;
+  websiteUrl: string | null;
+  /** Projects with a screenshot are shown large at the top. */
+  image: string | null;
+  imageAlt: string;
+};
+
+export const projects: Project[] = [
   {
-    "index": "01",
     "repo": "floral-haven",
     "title": "Floral Haven",
     "description": "A floral storefront with a React front end and an Express backend using SQLite, JWT authentication, and file uploads.",
@@ -11,13 +23,43 @@ export const projects = [
       "SQLite"
     ],
     "category": "Full stack",
-    "symbol": "FH",
-    "featured": true,
     "url": "https://github.com/ddenstar/floral-haven",
-    "websiteUrl": "https://ddenstar.github.io/floral-haven/"
+    "websiteUrl": "https://ddenstar.github.io/floral-haven/",
+    "image": "./projects/floral-haven.webp",
+    "imageAlt": "Floral Haven home page with a bouquet photo and shop buttons"
   },
   {
-    "index": "02",
+    "repo": "pytincture-dashboard",
+    "title": "Data Operations Dashboard",
+    "description": "A dashboard built entirely in Python for importing CSV files, checking them against data-quality rules, fixing flagged records, viewing trends, and exporting clean data.",
+    "tags": [
+      "Python",
+      "Pytincture",
+      "wapyt",
+      "FastAPI"
+    ],
+    "category": "Full stack",
+    "url": "https://github.com/ddenstar/pytincture-dashboard",
+    "websiteUrl": null,
+    "image": "./projects/dashboard.webp",
+    "imageAlt": "Dashboard overview showing dataset totals, validation status and recent activity"
+  },
+  {
+    "repo": "COS1-Project",
+    "title": "Grocery Inventory Tracker",
+    "description": "A C++ console app for tracking grocery quantities and expiration dates, with low-stock alerts, input validation, and SQLite storage that persists between sessions.",
+    "tags": [
+      "C++",
+      "SQLite",
+      "SQL"
+    ],
+    "category": "Console apps",
+    "url": "https://github.com/ddenstar/COS1-Project",
+    "websiteUrl": null,
+    "image": "./projects/grocery-tracker.webp",
+    "imageAlt": "Console menu and an inventory list with a low-stock alert for milk"
+  },
+  {
     "repo": "dennis-3d-portfolio",
     "title": "Interactive 3D Portfolio",
     "description": "An interactive developer portfolio built with React, TypeScript, and Three.js, featuring a responsive layout and a searchable project collection.",
@@ -27,13 +69,12 @@ export const projects = [
       "Three.js"
     ],
     "category": "Web experiences",
-    "symbol": "3D",
-    "featured": true,
     "url": "https://github.com/ddenstar/dennis-3d-portfolio",
-    "websiteUrl": "https://ddenstar.github.io/dennis-3d-portfolio/"
+    "websiteUrl": "https://ddenstar.github.io/dennis-3d-portfolio/",
+    "image": null,
+    "imageAlt": ""
   },
   {
-    "index": "03",
     "repo": "website",
     "title": "Flicxer Storefront",
     "description": "A clothing storefront interface with product displays, a cart page, and separate login and sign-up screens.",
@@ -43,13 +84,12 @@ export const projects = [
       "JavaScript"
     ],
     "category": "Web experiences",
-    "symbol": "FX",
-    "featured": true,
     "url": "https://github.com/ddenstar/website",
-    "websiteUrl": "https://ddenstar.github.io/website/"
+    "websiteUrl": "https://ddenstar.github.io/website/",
+    "image": null,
+    "imageAlt": ""
   },
   {
-    "index": "04",
     "repo": "truth-or-dare",
     "title": "Truth or Dare",
     "description": "A browser game organized into family, party, and adult modes, with separate rules and play screens.",
@@ -59,65 +99,39 @@ export const projects = [
       "JavaScript"
     ],
     "category": "Games & experiments",
-    "symbol": "TD",
-    "featured": false,
     "url": "https://github.com/ddenstar/truth-or-dare",
-    "websiteUrl": "https://ddenstar.github.io/truth-or-dare/"
+    "websiteUrl": "https://ddenstar.github.io/truth-or-dare/",
+    "image": null,
+    "imageAlt": ""
   },
   {
-    "index": "05",
-    "repo": "v",
-    "title": "Ask Out · Interactive Version",
-    "description": "A playful invitation page with interactive buttons, video playback, and responsive styling.",
-    "tags": [
-      "HTML",
-      "CSS",
-      "JavaScript"
-    ],
-    "category": "Games & experiments",
-    "symbol": "AO",
-    "featured": false,
-    "url": "https://github.com/ddenstar/v",
-    "websiteUrl": null
-  },
-  {
-    "index": "06",
-    "repo": "ddenstar",
-    "title": "GitHub Profile",
-    "description": "The README repository for my GitHub developer profile.",
-    "tags": [
-      "Markdown"
-    ],
-    "category": "Repository setup",
-    "symbol": "GH",
-    "featured": false,
-    "url": "https://github.com/ddenstar/ddenstar",
-    "websiteUrl": null
-  },
-  {
-    "index": "07",
-    "repo": "ask-out",
-    "title": "ask-out",
-    "description": "An empty repository reserved for a future experiment.",
-    "tags": [
-      "Empty repository"
-    ],
-    "category": "Repository setup",
-    "symbol": "<>",
-    "featured": false,
-    "url": "https://github.com/ddenstar/ask-out",
-    "websiteUrl": null
-  },
-  {
-    "index": "08",
     "repo": "Ai-animation-studio",
     "title": "AI Animation Studio",
     "description": "An AI animation studio project currently in development.",
-    "tags": ["AI", "Animation", "In development"],
+    "tags": [
+      "AI",
+      "Animation",
+      "In development"
+    ],
     "category": "Games & experiments",
-    "symbol": "AI",
-    "featured": true,
     "url": "https://github.com/ddenstar/Ai-animation-studio",
-    "websiteUrl": null
+    "websiteUrl": null,
+    "image": null,
+    "imageAlt": ""
+  },
+  {
+    "repo": "PP1-Inventory-Tracker-Portfolio",
+    "title": "Inventory Tracker Showcase",
+    "description": "A responsive student portfolio site for Project and Portfolio 1 at Full Sail University, presenting the Grocery Inventory Tracker with a screenshot and video demo.",
+    "tags": [
+      "HTML",
+      "CSS",
+      "GitHub Pages"
+    ],
+    "category": "Web experiences",
+    "url": "https://github.com/ddenstar/PP1-Inventory-Tracker-Portfolio",
+    "websiteUrl": "https://ddenstar.github.io/PP1-Inventory-Tracker-Portfolio/",
+    "image": null,
+    "imageAlt": ""
   }
 ];
