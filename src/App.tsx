@@ -14,17 +14,21 @@ import {
   Menu,
   Moon,
   Phone,
+  Rocket,
   Server,
   Sun,
   X,
 } from "lucide-react";
 import { CSSProperties, MouseEvent, useEffect, useState, lazy, Suspense } from "react";
 import { projects, type Project } from "./projects";
+import StartupLogo from "./components/StartupLogo";
+import { startup } from "./startup";
 
 const StatueBackground = lazy(() => import("./components/StatueBackground"));
 
 const navigation = [
   { label: "About", href: "#about" },
+  { label: "Startup", href: "#startup" },
   { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#projects" },
   { label: "Experience", href: "#experience" },
@@ -293,6 +297,44 @@ function App() {
         </div>
       </section>
 
+      <section className="section startup-section" id="startup">
+        <div className="container">
+          <div className="section-heading startup-heading">
+            <StartupLogo />
+            <h2>{startup.name}, my own startup</h2>
+          </div>
+          <img
+            className="startup-picture"
+            src="./startup.webp"
+            width={1440}
+            height={640}
+            loading="lazy"
+            alt="Ready-made websites for a cleaning company, a nail salon, a restaurant, a barber and a clothing shop, standing against a yellow wall."
+          />
+          <div className="startup-details">
+            <p className="startup-lead">
+              I started {startup.name} to make websites for small businesses, like barbers,
+              restaurants, cleaning companies, and clothing shops.
+            </p>
+            <dl>
+              <div>
+                <dt>Ready-made websites</dt>
+                <dd>Eight designs so far, each for a different kind of business. $399, paid once.</dd>
+              </div>
+              <div>
+                <dt>Custom websites</dt>
+                <dd>Designed and built around one business and what its customers need.</dd>
+              </div>
+            </dl>
+          </div>
+          {startup.url && (
+            <a className="project-link" href={startup.url} target="_blank" rel="noopener noreferrer">
+              <ExternalLink size={17} /> Visit the {startup.name} website
+            </a>
+          )}
+        </div>
+      </section>
+
       <section className="section skills-section" id="skills">
         <div className="container">
           <div className="section-heading">
@@ -363,6 +405,23 @@ function App() {
             <h2>Experience and education</h2>
           </div>
           <div className="timeline">
+            <article className="timeline-item">
+              <div className="timeline-marker"><Rocket size={20} /></div>
+              <div className="timeline-content">
+                <div className="timeline-meta">
+                  <span>December 2026 — Present</span>
+                  <span>Orlando, Florida</span>
+                </div>
+                <h3>Founder</h3>
+                <p className="timeline-company">{startup.name}</p>
+                <ul>
+                  <li><CheckCircle2 size={17} /> Started a company that makes websites for small businesses.</li>
+                  <li><CheckCircle2 size={17} /> Created eight ready-made website designs, from barbers to photographers.</li>
+                  <li><CheckCircle2 size={17} /> Set the prices and the plan for ready-made and custom websites.</li>
+                </ul>
+              </div>
+            </article>
+
             <article className="timeline-item">
               <div className="timeline-marker"><Code2 size={20} /></div>
               <div className="timeline-content">
