@@ -2,5 +2,5 @@
 // Put the company website's address in url and a "Visit the website" link appears.
 export const startup = {
   name: "Flicxer Studio",
-  url: "",
+  url: "https://flicxer-studio.pages.dev/",
 };
