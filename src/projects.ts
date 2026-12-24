@@ -13,20 +13,19 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    "repo": "floral-haven",
-    "title": "Floral Haven",
-    "description": "A floral storefront with a React front end and an Express backend using SQLite, JWT authentication, and file uploads.",
+    "repo": "COS1-Project",
+    "title": "Grocery Inventory Tracker",
+    "description": "A C++ console app for tracking grocery quantities and expiration dates, with low-stock alerts, input validation, and SQLite storage that persists between sessions.",
     "tags": [
-      "React",
-      "Node.js",
-      "Express",
-      "SQLite"
+      "C++",
+      "SQLite",
+      "SQL"
     ],
-    "category": "Full stack",
-    "url": "https://github.com/ddenstar/floral-haven",
-    "websiteUrl": "https://ddenstar.github.io/floral-haven/",
-    "image": "./projects/floral-haven.webp",
-    "imageAlt": "Floral Haven home page with a bouquet photo and shop buttons"
+    "category": "Console apps",
+    "url": "https://github.com/ddenstar/COS1-Project",
+    "websiteUrl": null,
+    "image": "./projects/grocery-tracker.webp",
+    "imageAlt": "Console menu and an inventory list with a low-stock alert for milk"
   },
   {
     "repo": "pytincture-dashboard",
@@ -45,19 +44,20 @@ export const projects: Project[] = [
     "imageAlt": "Dashboard overview showing dataset totals, validation status and recent activity"
   },
   {
-    "repo": "COS1-Project",
-    "title": "Grocery Inventory Tracker",
-    "description": "A C++ console app for tracking grocery quantities and expiration dates, with low-stock alerts, input validation, and SQLite storage that persists between sessions.",
+    "repo": "floral-haven",
+    "title": "Floral Haven",
+    "description": "An online store with an Express API, a SQLite database, JWT authentication, and file uploads behind a React storefront.",
     "tags": [
-      "C++",
-      "SQLite",
-      "SQL"
+      "React",
+      "Node.js",
+      "Express",
+      "SQLite"
     ],
-    "category": "Console apps",
-    "url": "https://github.com/ddenstar/COS1-Project",
-    "websiteUrl": null,
-    "image": "./projects/grocery-tracker.webp",
-    "imageAlt": "Console menu and an inventory list with a low-stock alert for milk"
+    "category": "Full stack",
+    "url": "https://github.com/ddenstar/floral-haven",
+    "websiteUrl": "https://ddenstar.github.io/floral-haven/",
+    "image": "./projects/floral-haven.webp",
+    "imageAlt": "Floral Haven home page with a bouquet photo and shop buttons"
   },
   {
     "repo": "dennis-3d-portfolio",

@@ -34,22 +34,22 @@ const skillGroups = [
   {
     icon: Braces,
     title: "Languages",
-    skills: ["JavaScript", "Python", "Java", "C++", "SQL", "HTML5", "CSS3"],
+    skills: ["C++", "Python", "Java", "JavaScript", "TypeScript", "SQL", "HTML5", "CSS3"],
   },
   {
     icon: Layers3,
-    title: "Front end",
-    skills: ["React", "Responsive Design", "UI/UX", "TypeScript", "Vite"],
+    title: "Software engineering",
+    skills: ["Object-Oriented Programming", "Data Structures & Algorithms", "Debugging", "Input Validation", "File I/O"],
   },
   {
     icon: Server,
-    title: "Back end",
-    skills: ["Node.js", "Express.js", "REST APIs", "Authentication", "CRUD"],
+    title: "Back end & data",
+    skills: ["Node.js", "Express.js", "REST APIs", "Authentication", "CRUD", "SQLite", "NoSQL"],
   },
   {
     icon: Database,
-    title: "Tools & data",
-    skills: ["SQL", "NoSQL", "Git", "GitHub", "Postman", "Vercel", "Netlify"],
+    title: "Interfaces & tools",
+    skills: ["React", "Vite", "Responsive Design", "UI/UX", "Git", "GitHub", "Postman", "Vercel", "Netlify"],
   },
 ];
 
@@ -112,7 +112,7 @@ function ProjectCard({ project }: { project: Project }) {
 function App() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All projects");
-  const categories = ["All projects", "Full stack", "Web experiences", "Console apps", "Games & experiments"];
+  const categories = ["All projects", "Console apps", "Full stack", "Web experiences", "Games & experiments"];
   const visibleProjects = projects.filter((project) =>
     (category === "All projects" || project.category === category) &&
     [project.title, project.repo, project.description, ...project.tags].join(" ").toLowerCase().includes(query.trim().toLowerCase())
@@ -233,11 +233,11 @@ function App() {
               <span /> Available for internships and projects
             </div>
             <h1>
-              I build full&#8209;stack <span>web apps.</span>
+              Software <span>engineer.</span>
             </h1>
             <p className="hero-description">
               I&apos;m Dennis Osagiede, a computer science student in Orlando. I design, build,
-              and deploy websites and tools with React, Node.js, Python, and SQL.
+              and test software in C++, Python, JavaScript, and SQL.
             </p>
             <div className="hero-actions">
               <a className="primary-button" href="#projects">
@@ -266,15 +266,16 @@ function App() {
           <div className="about-main">
             <h2 className="large-statement">
               Analytical by nature, creative by choice, and always focused on turning
-              complex problems into clear digital experiences.
+              complex problems into reliable software.
             </h2>
             <div className="about-details">
               <div>
                 <p>
-                  I&apos;m a motivated Computer Science student and freelance full-stack
-                  developer with hands-on experience building responsive web applications.
-                  I enjoy taking products from early requirements and interface design
-                  through API development, data integration, testing, and deployment.
+                  I&apos;m a computer science student and freelance software developer.
+                  I&apos;ve built C++ console applications, a data tool written entirely in
+                  Python, and full-stack applications with their own APIs and databases.
+                  I enjoy taking software from early requirements through design, testing,
+                  and deployment.
                 </p>
                 <p>
                   My background in content evaluation and analytical work strengthened my
@@ -323,7 +324,7 @@ function App() {
           </div>
           <p className="project-intro">Three I’d show you first, then more of my public work.</p>
           <div className="project-toolbar">
-            <label className="project-search">Search projects<input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Try React, games, or a project name…" /></label>
+            <label className="project-search">Search projects<input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Try C++, Python, or a project name…" /></label>
             <div className="project-filters" aria-label="Filter projects">{categories.map((item) => <button type="button" key={item} aria-pressed={category === item} onClick={() => setCategory(item)}>{item}</button>)}</div>
           </div>
           <p className="project-count" role="status">Showing {visibleProjects.length} of {projects.length} projects</p>
@@ -369,7 +370,7 @@ function App() {
                   <span>2022 — Present</span>
                   <span>Remote</span>
                 </div>
-                <h3>Freelance Full-Stack Developer</h3>
+                <h3>Freelance Software Developer</h3>
                 <p className="timeline-company">Self-employed</p>
                 <ul>
                   <li><CheckCircle2 size={17} /> Designed and delivered responsive full-stack applications.</li>
@@ -421,7 +422,7 @@ function App() {
           <div className="contact-copy">
             <h2>Let&apos;s build something people remember.</h2>
             <p>
-              I&apos;m interested in front-end and full-stack internships, freelance projects,
+              I&apos;m interested in software engineering internships, freelance projects,
               and teams that value curiosity, quality, and thoughtful execution.
             </p>
           </div>

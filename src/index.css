@@ -1273,3 +1273,6 @@ code, kbd, pre, samp { font-variant-numeric: slashed-zero tabular-nums; }
   .contact-section { display: block; min-height: 0; padding-bottom: 85svh; }
   .contact-section .contact-card { width: auto; margin-inline: 24px; }
 }
+
+/* Room for the tail of the "g", which the gradient would cut off. */
+.hero h1 span { padding-bottom: 0.2em; margin-bottom: -0.2em; }
